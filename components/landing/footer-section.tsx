@@ -58,7 +58,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                Digital solutions and consultancy for organizations of all sizes. Transform your business with custom technology.
+                Technology, Simplified. Custom websites, mobile apps, CRM systems, and digital marketing for organizations of all sizes.
               </p>
 
               {/* Social Links */}

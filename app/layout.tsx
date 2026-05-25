@@ -21,9 +21,53 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Cympla - Digital Solutions & Consultancy',
-  description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Digital consultancy for organizations of all sizes.',
-  generator: 'v0.app',
+  metadataBase: new URL('https://cymplatech.com'),
+  title: {
+    default: 'Cympla - Technology, Simplified',
+    template: '%s | Cympla',
+  },
+  description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Technology, Simplified.',
+  keywords: [
+    'digital consultancy',
+    'web development',
+    'mobile app development',
+    'CRM systems',
+    'digital marketing',
+    'SEO',
+    'custom websites',
+  ],
+  authors: [{ name: 'Cympla', url: 'https://cymplatech.com' }],
+  creator: 'Cympla',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://cymplatech.com',
+    siteName: 'Cympla',
+    title: 'Cympla - Technology, Simplified',
+    description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Technology, Simplified.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Cympla - Technology, Simplified',
+    description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Technology, Simplified.',
+    creator: '@cymplatech',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon-16x16.png',
+    apple: '/apple-icon.png',
+  },
+  manifest: '/site.webmanifest',
 }
 
 export default function RootLayout({
