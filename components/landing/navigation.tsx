@@ -46,7 +46,7 @@ export function Navigation() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
             <img 
-              src="/images/cympla-logo.jpg" 
+              src="/images/cympla-logo.png"
               alt="Cympla" 
               className={`transition-all duration-500 ${isScrolled ? "h-8 w-8" : "h-10 w-10"} rounded-full object-cover`}
             />

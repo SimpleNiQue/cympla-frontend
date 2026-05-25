@@ -1,32 +1,36 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { Shield, Lock, Eye, FileCheck } from "lucide-react";
+import { Shield, Lock, FileText, Users } from "lucide-react";
 
 const securityFeatures = [
   {
     icon: Shield,
-    title: "SOC 2 Type II",
-    description: "Independently audited security controls with continuous monitoring.",
+    title: "Secure coding practices",
+    description:
+      "Every project is built following OWASP guidelines — protection against injection, XSS, CSRF, and other common vulnerabilities baked in from day one.",
   },
   {
     icon: Lock,
-    title: "End-to-end encryption",
-    description: "AES-256 encryption for data at rest and TLS 1.3 in transit.",
+    title: "Data privacy by default",
+    description:
+      "We handle your data and your users' data with care. Sensitive information is encrypted, never logged unnecessarily, and never shared with third parties.",
   },
   {
-    icon: Eye,
-    title: "Zero-trust architecture",
-    description: "Every request is authenticated and authorized. No exceptions.",
+    icon: FileText,
+    title: "NDA & confidentiality",
+    description:
+      "Every engagement begins with a mutual NDA. Your business logic, source code, and client data stay yours — always.",
   },
   {
-    icon: FileCheck,
-    title: "GDPR & HIPAA",
-    description: "Full compliance with data protection and healthcare regulations.",
+    icon: Users,
+    title: "Responsible access control",
+    description:
+      "We follow least-privilege principles during development. Access to production systems is limited, audited, and revoked promptly at project close.",
   },
 ];
 
-const certifications = ["SOC 2", "ISO 27001", "HIPAA", "GDPR", "CCPA"];
+const practices = ["OWASP Top 10", "Mutual NDA", "Encrypted delivery", "GDPR-aware builds"];
 
 export function SecuritySection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -59,26 +63,26 @@ export function SecuritySection() {
               Security
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-8">
-              Trust is
+              Your project,
               <br />
-              non-negotiable.
+              protected.
             </h2>
             <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-              Enterprise-grade security isn&apos;t optional. It&apos;s built into every layer 
-              of our platform, from infrastructure to application.
+              We take security seriously at every stage — from the first line of code
+              to handover. No vague claims, just responsible practices built into how we work.
             </p>
 
-            {/* Certifications */}
+            {/* Practices */}
             <div className="flex flex-wrap gap-3">
-              {certifications.map((cert, index) => (
+              {practices.map((practice, index) => (
                 <span
-                  key={cert}
+                  key={practice}
                   className={`px-4 py-2 border border-foreground/10 text-sm font-mono transition-all duration-500 ${
                     isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                   }`}
                   style={{ transitionDelay: `${index * 50 + 200}ms` }}
                 >
-                  {cert}
+                  {practice}
                 </span>
               ))}
             </div>

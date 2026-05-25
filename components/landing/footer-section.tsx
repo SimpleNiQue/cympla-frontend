@@ -14,10 +14,9 @@ const footerLinks = {
     { name: "About Us", href: "#about" },
     { name: "How We Work", href: "#how-it-works" },
     { name: "Pricing", href: "#pricing" },
-    { name: "Careers", href: "#", badge: "Hiring" },
+    { name: "Careers", href: "#" },
   ],
   Resources: [
-    { name: "Case Studies", href: "#" },
     { name: "Blog", href: "#" },
     { name: "FAQ", href: "#" },
     { name: "Contact", href: "#" },
@@ -51,7 +50,7 @@ export function FooterSection() {
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-3 mb-6">
                 <img 
-                  src="/images/cympla-logo.jpg" 
+                  src="/images/cympla-logo.png"
                   alt="Cympla" 
                   className="h-10 w-10 rounded-full object-cover"
                 />
@@ -106,15 +105,8 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            2025 Cympla Technologies. All rights reserved.
+            2026 Cympla Technologies. All rights reserved.
           </p>
-
-          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-500" />
-              All systems operational
-            </span>
-          </div>
         </div>
       </div>
     </footer>
