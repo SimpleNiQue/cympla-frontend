@@ -45,12 +45,12 @@ export function Navigation() {
         >
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
-            <img 
+            <img
               src="/images/cympla-logo.png"
-              alt="Cympla" 
+              alt="Cympla"
               className={`transition-all duration-500 ${isScrolled ? "h-8 w-8" : "h-10 w-10"} rounded-full object-cover`}
             />
-            <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>Cympla</span>
+            <span className={`font-mono tracking-tight transition-all duration-500 ${isScrolled ? "text-xl" : "text-2xl"}`}>Cympla</span>
           </a>
 
           {/* Desktop Navigation */}
@@ -79,64 +79,74 @@ export function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2"
-            aria-label="Toggle menu"
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="md:hidden p-2 text-foreground"
+            aria-label="Open menu"
           >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            <Menu className="w-6 h-6" />
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Menu - Full Screen Overlay */}
+      <div
+        className={`md:hidden fixed inset-0 bg-background z-50 transition-all duration-500 ${
+          isMobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Header row inside overlay */}
+        <div className="flex items-center justify-between px-6 h-20 border-b border-foreground/10">
+          <a href="#" className="flex items-center gap-3" onClick={() => setIsMobileMenuOpen(false)}>
+            <img
+              src="/images/cympla-logo.png"
+              alt="Cympla"
+              className="h-9 w-9 rounded-full object-cover"
+            />
+            <span className="font-mono text-xl tracking-tight">Cympla</span>
+          </a>
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="flex items-center justify-center w-10 h-10 border border-foreground/10 rounded-full text-foreground hover:bg-foreground/5 transition-colors"
+            aria-label="Close menu"
+          >
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-      </nav>
-      
-      {/* Mobile Menu - Full Screen Overlay */}
-      <div
-        className={`md:hidden fixed inset-0 bg-background z-40 transition-all duration-500 ${
-          isMobileMenuOpen 
-            ? "opacity-100 pointer-events-auto" 
-            : "opacity-0 pointer-events-none"
-        }`}
-        style={{ top: 0 }}
-      >
-        <div className="flex flex-col h-full px-8 pt-28 pb-8">
-          {/* Navigation Links */}
-          <div className="flex-1 flex flex-col justify-center gap-8">
-            {navLinks.map((link, i) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`text-5xl font-display text-foreground hover:text-muted-foreground transition-all duration-500 ${
-                  isMobileMenuOpen 
-                    ? "opacity-100 translate-y-0" 
-                    : "opacity-0 translate-y-4"
-                }`}
-                style={{ transitionDelay: isMobileMenuOpen ? `${i * 75}ms` : "0ms" }}
-              >
-                {link.name}
-              </a>
-            ))}
-          </div>
-          
-          {/* Bottom CTAs */}
-          <div className={`flex gap-4 pt-8 border-t border-foreground/10 transition-all duration-500 ${
-            isMobileMenuOpen 
-              ? "opacity-100 translate-y-0" 
-              : "opacity-0 translate-y-4"
-          }`}
-          style={{ transitionDelay: isMobileMenuOpen ? "300ms" : "0ms" }}
-          >
-            <Button 
-              className="flex-1 bg-gradient-to-r from-cympla-blue to-cympla-cyan text-white rounded-full h-14 text-base"
+        {/* Navigation Links */}
+        <div className="flex flex-col px-8 pt-12 gap-2">
+          {navLinks.map((link, i) => (
+            <a
+              key={link.name}
+              href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
+              className={`text-4xl font-display text-foreground hover:text-muted-foreground py-3 border-b border-foreground/5 transition-all duration-500 ${
+                isMobileMenuOpen
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-4"
+              }`}
+              style={{ transitionDelay: isMobileMenuOpen ? `${i * 75}ms` : "0ms" }}
             >
-              Get a Free Consultation
-            </Button>
-          </div>
+              {link.name}
+            </a>
+          ))}
+        </div>
+
+        {/* Bottom CTA */}
+        <div
+          className={`absolute bottom-0 left-0 right-0 p-8 transition-all duration-500 ${
+            isMobileMenuOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+          }`}
+          style={{ transitionDelay: isMobileMenuOpen ? "320ms" : "0ms" }}
+        >
+          <Button
+            className="w-full bg-gradient-to-r from-cympla-blue to-cympla-cyan text-white rounded-full h-14 text-base"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            Get a Free Consultation
+          </Button>
         </div>
       </div>
     </header>
