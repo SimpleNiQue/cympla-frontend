@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://cymplatech.com/sitemap.xml',
+    sitemap: 'https://www.cymplatech.com/sitemap.xml',
   }
 }

@@ -21,12 +21,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://cymplatech.com'),
+  metadataBase: new URL('https://www.cymplatech.com'),
   title: {
     default: 'Cympla - Technology, Simplified',
     template: '%s | Cympla',
   },
-  description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Technology, Simplified.',
+  description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management.',
   keywords: [
     'digital consultancy',
     'web development',
@@ -36,12 +36,12 @@ export const metadata: Metadata = {
     'SEO',
     'custom websites',
   ],
-  authors: [{ name: 'Cympla', url: 'https://cymplatech.com' }],
+  authors: [{ name: 'Cympla', url: 'https://www.cymplatech.com' }],
   creator: 'Cympla',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://cymplatech.com',
+    url: 'https://www.cymplatech.com',
     siteName: 'Cympla',
     title: 'Cympla - Technology, Simplified',
     description: 'Transform your business with custom websites, mobile apps, CRM systems, SEO, and social media management. Technology, Simplified.',
@@ -63,8 +63,9 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
+    icon: [
+      { url: '/images/cympla-logo.png', type: 'image/png' },
+    ],
     apple: '/apple-icon.png',
   },
   manifest: '/site.webmanifest',
@@ -75,9 +76,37 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Cympla',
+    alternateName: 'Cymplatech',
+    url: 'https://www.cymplatech.com',
+    logo: 'https://www.cymplatech.com/images/cympla-logo.png',
+    description: 'Technology, Simplified. Custom websites, mobile apps, CRM systems, and digital marketing for organizations of all sizes.',
+    sameAs: [
+      'https://www.linkedin.com/company/cymplatech',
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      availableLanguage: 'English',
+    },
+    offers: [
+      { '@type': 'Offer', name: 'Web Development' },
+      { '@type': 'Offer', name: 'Mobile App Development' },
+      { '@type': 'Offer', name: 'CRM Systems' },
+      { '@type': 'Offer', name: 'Digital Marketing' },
+    ],
+  }
+
   return (
     <html lang="en">
       <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
         <Analytics />
       </body>
